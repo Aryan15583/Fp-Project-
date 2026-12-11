@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JeevanLink 2.O</title>
+  <meta name="claude:search" content="A clickable UI prototype of JeevanLink 2.O, a healthcare web app with public pages and patient, doctor, receptionist and admin portals. Visitors browse a hospital finder map, medicines, diseases, calculators and emergency info, then sign in by role to book appointments, scan prescriptions and manage live queues. Teal and mint medical look with a floating AI assistant, similar to a hospital patient portal.">
+  <meta name="description" content="JeevanLink 2.O – Smart Healthcare Assistant and Patient Support System">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="root"><p style="padding:24px;font-family:system-ui">Loading JeevanLink…</p></div>
+
+  <!-- Floating AI assistant (portal pages only) -->
+  <div x-data="assistant" x-show="$store.ui.portal" x-cloak>
+    <button class="fab" @click="open()" aria-label="Open AI assistant"><i data-lucide="message-circle" class="ic" style="width:26px;height:26px"></i></button>
+    <div class="card chat" x-show="$store.ui.chat" x-transition role="dialog" aria-label="AI assistant">
+      <div class="row justify-between px-4 py-3" style="background:var(--tl);color:var(--on)">
+        <div><b>JeevanLink Assistant</b><div class="text-xs" x-text="$store.s.role === 'patient' ? 'Patient mode · information only' : 'Staff mode · suggestions need approval'"></div></div>
+        <button class="btn sm" @click="$store.ui.chat = false" aria-label="Close">✕</button>
+      </div>
+      <div class="flex-1 overflow-auto p-3 grid gap-2 content-start" x-ref="list">
+        <template x-for="(m, i) in msgs" :key="i"><div class="m" :class="m.c" x-text="m.t"></div></template>
+      </div>
+      <form class="row !flex-nowrap p-2.5 border-t border-line" @submit.prevent="send()">
+        <input class="inp" x-ref="inp" x-model="q" placeholder="Ask about medicines, appointments…" autocomplete="off" aria-label="Message">
+        <button class="btn p" aria-label="Send">➤</button>
+      </form>
+      <div class="note px-3 pb-2.5">Not a substitute for professional medical advice.</div>
+    </div>
+  </div>
+
+  <div class="toast" x-data x-show="$store.ui.msg" x-text="$store.ui.msg" x-cloak role="status"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

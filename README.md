@@ -1,23 +1,19 @@
-# JeevanLink 2.O – UI Prototype
+# JeevanLink 2.O
 
-**Linking Jeevan with Swasthya.** A clickable UI prototype of JeevanLink 2.O, a smart healthcare assistant and patient support platform.
+**Linking Jeevan with Swasthya.** A smart healthcare assistant and patient support system for patients, doctors, receptionists and hospital administrators.
 
-Open `index.html` in any browser. No build step is needed.
+## Project structure
 
-Styled with the **SAP Fiori Horizon** theme: colours, radii and shadows come from the `sap_horizon` and `sap_horizon_dark` design tokens (theming-base-content 11.36.4), with the SAP "72" font. It follows the system light/dark setting.
+| Folder | What it contains |
+|---|---|
+| [`Front end/`](Front%20end/) | The web app, built with Vite, Tailwind CSS, Alpine.js and the rest of the frontend stack from the project report. See its README to run it. |
 
-## Pages
+## Quick start
 
-**Public:** Home, Find Hospitals, Find Doctors, Medicine Information, Disease Knowledge, Health Calculators, Emergency, Pricing, Help Center, About, Features, Contact Support, Privacy Policy, Terms of Service, Accessibility Statement, Login.
+```bash
+cd "Front end"
+npm install
+npm run dev
+```
 
-**Patient portal:** Dashboard, Appointments, Prescription Scan (OCR with human review), Medical Records, Vaccinations, Hospital Finder, Emergency QR Profile, Notifications, Profile & Settings, Consent Center, Data Export & Account Deletion.
-
-**Doctor portal:** Today's Queue with patient details, AI summary (needs approval), Write Prescription, Patients.
-
-**Receptionist portal:** Live Queue board, Register Patient, Bookings.
-
-**Admin portal:** Overview, Users & Roles with a permission matrix, Audit Logs, System Settings.
-
-A floating AI assistant appears on every portal screen. On the Login page, pick a role to preview each portal.
-
-> All data is sample data for demonstration. This is not a replacement for professional medical advice.
+> All data in the app is sample data for demonstration. JeevanLink is not a replacement for professional medical advice.

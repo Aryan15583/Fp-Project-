@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* JeevanLink teal theme: deep teal lead, mint fields, coral only for emergency. Poppins titles, Inter body. */
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#eefaf7, #07171a); --card: light-dark(#ffffff, #0e2428); --ink: light-dark(#10292e, #e3f3f0); --mute: light-dark(#5b7378, #93aeb0);
+    --line: light-dark(#d5ece7, #1d3a3e); --tl: light-dark(#0f766e, #2dd4bf); --mint: light-dark(#d9f5ee, #123236);
+    --on: light-dark(#ffffff, #04201d); --co: light-dark(#e5484d, #ff6b6f); --co2: light-dark(#fde8e8, #3a1517); --am: light-dark(#b45309, #fbbf24); --am2: light-dark(#fef3c7, #3a2c0b);
+    --gr: light-dark(#15803d, #4ade80); --gr2: light-dark(#dcfce7, #0f2e1a); --side: light-dark(#0f766e, #0b2a2c);
+  }
+  :root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+  * { min-width: 0 }
+  body { @apply bg-bg text-ink font-sans; font-size: 15px; line-height: 1.55; overflow-x: clip }
+  h1, h2, h3 { @apply font-head; line-height: 1.1; text-wrap: balance }
+  h1 { font-size: clamp(30px, 4.4vw, 48px); font-weight: 700 } h2 { font-size: 24px; font-weight: 700 } h3 { font-size: 16px; font-weight: 600 }
+  a { color: var(--tl) } b { font-weight: 600 }
+  :focus-visible { outline: 3px solid var(--tl); outline-offset: 2px }
+  [x-cloak] { display: none !important }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center gap-2 font-semibold no-underline border border-line bg-card text-ink; min-height: 44px; padding: 0 18px; border-radius: 12px }
+  .btn.p { background: var(--tl); border-color: var(--tl); color: var(--on) }
+  .btn.sos { background: var(--co); border-color: var(--co); color: #fff }
+  .btn.sm { min-height: 36px; padding: 0 12px; font-size: 13px; border-radius: 10px }
+  .btn:disabled { opacity: .45; cursor: not-allowed }
+  .inp { @apply w-full border border-line bg-card; min-height: 44px; padding: 10px 12px; border-radius: 10px; font-size: 16px }
+  .lbl { @apply grid gap-1 text-mute font-medium; font-size: 13px }
+  .err { @apply text-co text-xs font-medium }
+  .card { @apply bg-card border border-line rounded-card; padding: 18px; box-shadow: 0 4px 18px light-dark(#0f766e0d, #0006) }
+  .chip { @apply inline-flex items-center gap-1 rounded-full font-semibold whitespace-nowrap bg-mint text-tl; padding: 3px 10px; font-size: 12px }
+  .chip.g { @apply bg-gr2 text-gr } .chip.a { @apply bg-am2 text-am } .chip.r { @apply bg-co2 text-co }
+  .ic { width: 20px; height: 20px; flex: none }
+  .tile { @apply grid place-items-center flex-none bg-mint text-tl; width: 44px; height: 44px; border-radius: 12px }
+  .av { @apply grid place-items-center rounded-full font-bold; width: 36px; height: 36px; background: var(--tl); color: var(--on) }
+  .stat b { @apply block font-head text-tl; font-size: 26px; font-weight: 600 }
+  .g2 { @apply grid gap-4; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) }
+  .g3 { @apply grid gap-4; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)) }
+  .g4 { @apply grid gap-4; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)) }
+  .row { @apply flex flex-wrap items-center gap-2.5 }
+  .note { @apply text-xs text-mute }
+  table.t { @apply w-full border-collapse text-sm } table.t th { @apply text-left text-mute font-medium text-xs p-2 } table.t td { @apply p-2.5 border-t border-line }
+  /* public shell */
+  .top { @apply sticky top-0 z-20 border-b border-line; background: light-dark(#ffffffe8, #07171ae8); backdrop-filter: blur(8px) }
+  .wrap { @apply mx-auto; max-width: 1240px; padding: 0 max(3vw, 16px) }
+  .brand { @apply flex items-center gap-2 font-head font-bold no-underline text-tl; font-size: 20px }
+  .nav a { @apply rounded-lg no-underline text-ink text-sm font-medium; padding: 8px 10px }
+  .nav a.on, .nav a:hover { @apply bg-mint text-tl }
+  footer { background: var(--side); color: #d9f5ee } footer a { color: #d9f5ee; text-decoration: none; font-size: 14px }
+  /* portal shell */
+  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh }
+  .sb { background: var(--side); color: #e6fffa; @apply flex flex-col gap-1 sticky top-0 overflow-auto; padding: 18px 12px; height: 100vh }
+  .sb a { @apply flex items-center gap-2.5 no-underline text-sm font-medium; padding: 10px 12px; border-radius: 10px; color: #d1f3ec }
+  .sb a.on, .sb a:hover { background: #ffffff22; color: #fff } .sb a.em { background: var(--co); color: #fff; margin-top: 8px }
+  .bar { @apply sticky top-0 z-10 flex flex-wrap items-center gap-3 bg-card border-b border-line; padding: 12px max(2.5vw, 16px) }
+  @media (max-width: 860px) {
+    .app { grid-template-columns: 1fr }
+    .sb { position: fixed; inset: 0 auto 0 0; width: 250px; z-index: 40; transform: translateX(-100%); transition: transform .2s }
+    .sb.open { transform: none }
+  }
+  /* widgets */
+  .sw { @apply relative flex-none border-0 rounded-full bg-line; width: 46px; height: 26px }
+  .sw::after { content: ""; @apply absolute rounded-full bg-white; top: 3px; left: 3px; width: 20px; height: 20px; transition: left .15s }
+  .sw[aria-pressed=true] { background: var(--tl) } .sw[aria-pressed=true]::after { left: 23px }
+  .tl-list { @apply grid gap-3 border-l-2 border-line pl-3.5 } .tl-list > div { position: relative }
+  .tl-list > div::before { content: ""; @apply absolute rounded-full; left: -20px; top: 6px; width: 10px; height: 10px; background: var(--tl) }
+  .slot { @apply border border-line bg-card px-3; min-height: 40px; border-radius: 10px } .slot.on { background: var(--tl); color: var(--on); border-color: var(--tl) }
+  .rx { background: repeating-linear-gradient(#fffdf6 0 27px, #e7e0cc 27px 28px); color: #2a3a6b; border-radius: 12px; padding: 20px; font: italic 18px/28px Georgia, serif; min-height: 260px; transform: rotate(-1deg); box-shadow: 0 6px 18px #0002 }
+  .cell { border: 1px dashed transparent; border-radius: 6px; padding: 2px 4px; background: transparent; width: 100% } .cell:focus { border-color: var(--tl); outline: none; background: var(--card) }
+  .lowrow td { @apply bg-co2 } .revrow td { @apply bg-am2 }
+  .qcol { @apply grid content-start gap-2 bg-bg rounded-2xl p-3 }
+  .tok { @apply grid gap-1.5 bg-card border border-line rounded-xl p-2.5 }
+  .map { @apply relative overflow-hidden bg-mint; border-radius: 14px; min-height: 340px; z-index: 0 }
+  .pin { color: var(--tl) } .pin.on { color: var(--co) }
+  .fab { @apply fixed grid place-items-center rounded-full border-0; right: 20px; bottom: 20px; width: 58px; height: 58px; background: var(--tl); color: var(--on); box-shadow: 0 8px 24px #0f766e66; z-index: 50 }
+  .chat { @apply fixed flex flex-col overflow-hidden p-0; right: 20px; bottom: 90px; width: min(360px, calc(100vw - 32px)); max-height: min(520px, 70vh); z-index: 50 }
+  .m { @apply rounded-xl text-sm; padding: 8px 12px; max-width: 85% } .m.b { @apply bg-mint } .m.u { background: var(--tl); color: var(--on); justify-self: end } .m.e { @apply bg-co2 text-co font-medium }
+  .toast { @apply fixed font-medium rounded-xl; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; z-index: 60 }
+}
+
+@media (max-width: 600px) {
+  .stack thead { display: none } .stack tr { display: grid; padding-block: 10px }
+  .stack td { display: flow-root; border: 0 !important; padding: 3px 0 3px 8em !important }
+  .stack td::before { content: attr(data-l); float: left; width: 7.5em; margin-left: -8em; color: var(--mute) }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+.leaflet-container { font: inherit; background: var(--mint) }
+.leaflet-div-icon { background: none; border: 0 }

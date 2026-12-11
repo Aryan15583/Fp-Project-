@@ -2,14 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-/* JeevanLink teal theme: deep teal lead, mint fields, coral only for emergency. Poppins titles, Inter body. */
+/* JeevanLink soft blues & crisp whites: calm blue lead, airy blue-white fields, coral only for emergency. Poppins titles, Inter body. */
 @layer base {
   :root {
     color-scheme: light dark;
-    --bg: light-dark(#eefaf7, #07171a); --card: light-dark(#ffffff, #0e2428); --ink: light-dark(#10292e, #e3f3f0); --mute: light-dark(#5b7378, #93aeb0);
-    --line: light-dark(#d5ece7, #1d3a3e); --tl: light-dark(#0f766e, #2dd4bf); --mint: light-dark(#d9f5ee, #123236);
-    --on: light-dark(#ffffff, #04201d); --co: light-dark(#e5484d, #ff6b6f); --co2: light-dark(#fde8e8, #3a1517); --am: light-dark(#b45309, #fbbf24); --am2: light-dark(#fef3c7, #3a2c0b);
-    --gr: light-dark(#15803d, #4ade80); --gr2: light-dark(#dcfce7, #0f2e1a); --side: light-dark(#0f766e, #0b2a2c);
+    --bg: light-dark(#f5f9fd, #0b1622); --card: light-dark(#ffffff, #122236); --ink: light-dark(#13294b, #e6eef8); --mute: light-dark(#5b6f88, #93a7bf);
+    --line: light-dark(#dce7f3, #22364d); --tl: light-dark(#2b6cb0, #7cb5ec); --mint: light-dark(#e8f1fb, #16304a);
+    --on: light-dark(#ffffff, #071422); --co: light-dark(#e5484d, #ff6b6f); --co2: light-dark(#fde8e8, #3a1517); --am: light-dark(#b45309, #fbbf24); --am2: light-dark(#fef3c7, #3a2c0b);
+    --gr: light-dark(#15803d, #4ade80); --gr2: light-dark(#dcfce7, #0f2e1a); --side: light-dark(#2b6cb0, #10243a);
   }
   :root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
   * { min-width: 0 }
@@ -30,7 +30,7 @@
   .inp { @apply w-full border border-line bg-card; min-height: 44px; padding: 10px 12px; border-radius: 10px; font-size: 16px }
   .lbl { @apply grid gap-1 text-mute font-medium; font-size: 13px }
   .err { @apply text-co text-xs font-medium }
-  .card { @apply bg-card border border-line rounded-card; padding: 18px; box-shadow: 0 4px 18px light-dark(#0f766e0d, #0006) }
+  .card { @apply bg-card border border-line rounded-card; padding: 18px; box-shadow: 0 4px 18px light-dark(#2b6cb012, #0006) }
   .chip { @apply inline-flex items-center gap-1 rounded-full font-semibold whitespace-nowrap bg-mint text-tl; padding: 3px 10px; font-size: 12px }
   .chip.g { @apply bg-gr2 text-gr } .chip.a { @apply bg-am2 text-am } .chip.r { @apply bg-co2 text-co }
   .ic { width: 20px; height: 20px; flex: none }
@@ -44,16 +44,16 @@
   .note { @apply text-xs text-mute }
   table.t { @apply w-full border-collapse text-sm } table.t th { @apply text-left text-mute font-medium text-xs p-2 } table.t td { @apply p-2.5 border-t border-line }
   /* public shell */
-  .top { @apply sticky top-0 z-20 border-b border-line; background: light-dark(#ffffffe8, #07171ae8); backdrop-filter: blur(8px) }
+  .top { @apply sticky top-0 z-20 border-b border-line; background: light-dark(#ffffffeb, #0b1622eb); backdrop-filter: blur(8px) }
   .wrap { @apply mx-auto; max-width: 1240px; padding: 0 max(3vw, 16px) }
   .brand { @apply flex items-center gap-2 font-head font-bold no-underline text-tl; font-size: 20px }
   .nav a { @apply rounded-lg no-underline text-ink text-sm font-medium; padding: 8px 10px }
   .nav a.on, .nav a:hover { @apply bg-mint text-tl }
-  footer { background: var(--side); color: #d9f5ee } footer a { color: #d9f5ee; text-decoration: none; font-size: 14px }
+  footer { background: var(--side); color: #e3eefa } footer a { color: #e3eefa; text-decoration: none; font-size: 14px }
   /* portal shell */
   .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh }
-  .sb { background: var(--side); color: #e6fffa; @apply flex flex-col gap-1 sticky top-0 overflow-auto; padding: 18px 12px; height: 100vh }
-  .sb a { @apply flex items-center gap-2.5 no-underline text-sm font-medium; padding: 10px 12px; border-radius: 10px; color: #d1f3ec }
+  .sb { background: var(--side); color: #eaf3fc; @apply flex flex-col gap-1 sticky top-0 overflow-auto; padding: 18px 12px; height: 100vh }
+  .sb a { @apply flex items-center gap-2.5 no-underline text-sm font-medium; padding: 10px 12px; border-radius: 10px; color: #d6e6f7 }
   .sb a.on, .sb a:hover { background: #ffffff22; color: #fff } .sb a.em { background: var(--co); color: #fff; margin-top: 8px }
   .bar { @apply sticky top-0 z-10 flex flex-wrap items-center gap-3 bg-card border-b border-line; padding: 12px max(2.5vw, 16px) }
   @media (max-width: 860px) {
@@ -75,7 +75,7 @@
   .tok { @apply grid gap-1.5 bg-card border border-line rounded-xl p-2.5 }
   .map { @apply relative overflow-hidden bg-mint; border-radius: 14px; min-height: 340px; z-index: 0 }
   .pin { color: var(--tl) } .pin.on { color: var(--co) }
-  .fab { @apply fixed grid place-items-center rounded-full border-0; right: 20px; bottom: 20px; width: 58px; height: 58px; background: var(--tl); color: var(--on); box-shadow: 0 8px 24px #0f766e66; z-index: 50 }
+  .fab { @apply fixed grid place-items-center rounded-full border-0; right: 20px; bottom: 20px; width: 58px; height: 58px; background: var(--tl); color: var(--on); box-shadow: 0 8px 24px #2b6cb066; z-index: 50 }
   .chat { @apply fixed flex flex-col overflow-hidden p-0; right: 20px; bottom: 90px; width: min(360px, calc(100vw - 32px)); max-height: min(520px, 70vh); z-index: 50 }
   .m { @apply rounded-xl text-sm; padding: 8px 12px; max-width: 85% } .m.b { @apply bg-mint } .m.u { background: var(--tl); color: var(--on); justify-self: end } .m.e { @apply bg-co2 text-co font-medium }
   .toast { @apply fixed font-medium rounded-xl; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; z-index: 60 }

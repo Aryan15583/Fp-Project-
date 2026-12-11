@@ -12,8 +12,8 @@ export default defineConfig({
         name: 'JeevanLink 2.O',
         short_name: 'JeevanLink',
         description: 'Smart healthcare assistant and patient support system',
-        theme_color: '#0f766e',
-        background_color: '#eefaf7',
+        theme_color: '#2b6cb0',
+        background_color: '#f5f9fd',
         display: 'standalone',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }]
       },

@@ -4,6 +4,8 @@
 
 Open `index.html` in any browser. No build step is needed.
 
+Styled with the **SAP Fiori Horizon** theme: colours, radii and shadows come from the `sap_horizon` and `sap_horizon_dark` design tokens (theming-base-content 11.36.4), with the SAP "72" font. It follows the system light/dark setting.
+
 ## Pages
 
 **Public:** Home, Find Hospitals, Find Doctors, Medicine Information, Disease Knowledge, Health Calculators, Emergency, Pricing, Help Center, About, Features, Contact Support, Privacy Policy, Terms of Service, Accessibility Statement, Login.
